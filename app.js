@@ -3,8 +3,6 @@ const minutesContainer = document.querySelector('#minutes')
 const hoursContainer = document.querySelector('#hours')
 const daysContainer = document.querySelector('#days')
 const nextYearContainer = document.querySelector('#year')
-const spinnerLoading = document.querySelector('#loading')
-const countdownContainer = document.querySelector('#countdown')
 
 const nextYear = new Date().getFullYear() + 1
 const newYearTime = new Date(`january 01 ${nextYear} 00:00:00`)
@@ -17,7 +15,7 @@ const insertCountdownValues = ({ days, hours, minutes, seconds }) => {
     secondsContainer.textContent = getTimeUnit(seconds)
     minutesContainer.textContent = getTimeUnit(minutes)
     hoursContainer.textContent = getTimeUnit(hours)
-    daysContainer.textContent = getTimeUnit(days)  
+    daysContainer.textContent = getTimeUnit(days)
 }
 
 const updatecountdown = () => {
@@ -32,11 +30,5 @@ const updatecountdown = () => {
  insertCountdownValues({ days, hours, minutes, seconds })   
 }
 
-const handleCountdownDisplay = () => {
-    spinnerLoading.remove()
-    countdownContainer.style.display = 'flex'
-}
-
-setTimeout(handleCountdownDisplay, 1000)
-
+updatecountdown()
 setInterval(updatecountdown, 1000)
