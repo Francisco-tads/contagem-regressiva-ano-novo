@@ -32,3 +32,26 @@ const updatecountdown = () => {
 
 updatecountdown()
 setInterval(updatecountdown, 1000)
+
+const messageInput = document.querySelector('#message-input')
+const saveMessageButton = document.querySelector('#save-message')
+const customMessage = document.querySelector('#custom-message')
+const savedFeedback = document.querySelector('.saved-feedback')
+
+const savedMessage = localStorage.getItem('mensagemAnoNovo')
+if (savedMessage) {
+    customMessage.textContent = savedMessage
+}
+
+saveMessageButton.addEventListener('click', () => {
+    const text = messageInput.value.trim()
+    if (!text) {
+        messageInput.focus()
+        return
+    }
+    customMessage.textContent = text
+    localStorage.setItem('mensagemAnoNovo', text)
+    messageInput.value = ''
+    savedFeedback.classList.add('visible')
+    setTimeout(() => savedFeedback.classList.remove('visible'), 2500)
+})
